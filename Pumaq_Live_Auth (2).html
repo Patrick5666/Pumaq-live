@@ -1,0 +1,3559 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pumaq Live – Experiencias Artesanales de Chinchero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tierra:#A61B1B;
+    --tierra-claro: #C4773B;
+    --oro:#F9A825;
+    --crema: #F9F3E8;
+    --crema-oscuro: #EDE4D0;
+    --verde-andes: #3A6B4A;
+    --verde-claro: #5C9B6E;
+    --rojo-andino: #C0392B;
+    --texto: #2C1810;
+    --texto-suave: #6B4C3B;
+    --blanco: #FEFDFB;
+    --sombra: rgba(44,24,16,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(249,243,232,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(249,168,37,0.4);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--tierra);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--tierra);
+    line-height: 1.1;
+  }
+
+  .nav-logo-sub {
+    font-size: 0.65rem;
+    color: var(--texto-suave);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 400;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--tierra); }
+
+  .cart-btn {
+    background: var(--tierra);
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .cart-btn:hover { background: var(--tierra-claro); transform: scale(1.04); }
+
+  .cart-count {
+    background: var(--oro);
+    color: var(--texto);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    width: 24px;
+    height: 2px;
+    background: var(--tierra);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 70px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      url('https://machupicchuwayna.com/wp-content/uploads/2025/04/laguna-piuray-cusco.webp') center/cover no-repeat;
+    filter: brightness(0.45);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(212,168,83,0.06) 30px,
+      rgba(212,168,83,0.06) 32px
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    padding: 4rem 3rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: transparent;
+    color: var(--oro);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 0;
+    border-radius: 0;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(249,168,37,0.5);
+    padding-bottom: 6px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title em {
+    color: var(--oro);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--tierra);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.2s;
+    border: 2px solid var(--tierra);
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .btn-primary:hover {
+    background: var(--tierra-claro);
+    border-color: var(--tierra-claro);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 2px solid rgba(255,255,255,0.6);
+    transition: all 0.2s;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: white;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    animation: none; opacity: 0.5;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid rgba(255,255,255,0.5);
+    border-bottom: 2px solid rgba(255,255,255,0.5);
+    transform: rotate(45deg);
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 3.5rem 2rem; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--crema-oscuro);
+    color: var(--tierra);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 30px;
+    margin-bottom: 1rem;
+    border: none;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--tierra);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-desc {
+    color: var(--texto-suave);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--tierra), var(--oro));
+    border-radius: 2px;
+    margin: 1.2rem auto 0;
+  }
+
+  /* ── NOSOTRAS ── */
+  #nosotras {
+    background: var(--blanco);
+  }
+
+  .nosotras-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .nosotras-img {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+
+  .nosotras-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nosotras-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(249,168,37,0.3);
+    border-radius: 20px;
+    z-index: -1;
+  }
+
+  .nosotras-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--tierra);
+    margin-bottom: 1rem;
+  }
+
+  .nosotras-text p {
+    color: var(--texto-suave);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1.02rem;
+  }
+
+  .valores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .valor-item {
+    background: var(--crema);
+    padding: 14px 16px;
+    border-radius: 12px;
+    border-left: 3px solid var(--tierra);
+  }
+
+  .valor-item strong {
+    color: var(--tierra);
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .valor-item span {
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+  }
+
+  /* ── PRODUCTOS ── */
+  #productos {
+    background: var(--crema);
+  }
+
+  .product-filters {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .filter-btn {
+    padding: 8px 22px;
+    border-radius: 30px;
+    border: 1.5px solid var(--crema-oscuro);
+    background: white;
+    color: var(--texto-suave);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--tierra);
+    color: white;
+    border-color: var(--tierra);
+  }
+
+  .products-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--sombra);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 20px var(--sombra);
+  }
+
+  .product-img {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .product-card:hover .product-img img {
+    transform: scale(1.06);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--rojo-andino);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .product-body {
+    padding: 1.2rem;
+  }
+
+  .product-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--tierra-claro);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--texto);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .product-desc {
+    font-size: 0.83rem;
+    color: var(--texto-suave);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--tierra);
+    font-weight: 700;
+  }
+
+  .add-cart-btn {
+    background: var(--tierra);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 25px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .add-cart-btn:hover { background: var(--tierra-claro); transform: scale(1.04); }
+
+  .add-cart-btn:active { transform: scale(0.97); }
+
+  /* ── TALLERES ── */
+  #talleres {
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSABuRbEjHmWAJysEe7-xv-F3tGCCF_OeZaYlJ7TNxkRw&s=10');
+    background-size:cover;
+    background-position:center;
+    color: white;
+  }
+
+  #talleres .section-title { color: white; }
+  #talleres .section-desc { color: rgba(255,255,255,0.8); }
+  #talleres .section-tag { background: rgba(255,255,255,0.15); color: var(--oro); border-color: var(--oro); }
+
+  .talleres-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .taller-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--oro);
+  }
+
+  .taller-info p {
+    color: rgba(255,255,255,0.85);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 0.97rem;
+  }
+
+  .taller-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 1.2rem;
+  }
+
+  .taller-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+  }
+
+  .feature-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--oro);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .reserva-form {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .reserva-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--tierra);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 1.1rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--crema-oscuro);
+    border-radius: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texto);
+    background: var(--crema);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--tierra);
+    background: white;
+  }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--tierra);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover { background: var(--tierra-claro); transform: translateY(-2px); }
+
+  /* ── TALLER TYPES ── */
+  .taller-cards {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+
+  .taller-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .taller-card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .taller-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--oro);
+    margin-bottom: 6px;
+  }
+
+  .taller-card p {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  /* ── GALERÍA ── */
+  #galeria {
+    background: var(--blanco);
+  }
+
+  .galeria-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+
+  .galeria-item {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .galeria-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+    display: block;
+    min-height: 180px;
+  }
+
+  .galeria-item:hover img { transform: scale(1.06); }
+
+  /* ── UBICACIÓN ── */
+  #ubicacion {
+    background: var(--crema);
+  }
+
+  .ubicacion-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px var(--sombra);
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--tierra);
+    margin-bottom: 1.5rem;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--crema-oscuro);
+  }
+
+  .info-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--crema);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    border: 1px solid var(--crema-oscuro);
+  }
+
+  .info-item strong {
+    display: block;
+    color: var(--texto);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .info-item span {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .map-placeholder {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--sombra);
+    background: #e8ede4;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 2px solid var(--crema-oscuro);
+  }
+
+  .map-iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+    border-radius: 20px;
+  }
+
+  /* ── CARRITO MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,24,16,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .cart-panel {
+    background: white;
+    width: min(420px, 100vw);
+    height: 100vh;
+    box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .modal-overlay.open .cart-panel {
+    transform: translateX(0);
+  }
+
+  .cart-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--crema-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cart-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--tierra);
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--texto-suave);
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .close-btn:hover { background: var(--crema); }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+  }
+
+  .cart-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--texto-suave);
+  }
+
+  .cart-empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  .cart-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--crema-oscuro);
+    align-items: center;
+  }
+
+  .cart-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--texto);
+    margin-bottom: 3px;
+  }
+
+  .cart-item-price {
+    color: var(--tierra);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .qty-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--crema-oscuro);
+    background: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tierra);
+    font-weight: 700;
+    transition: background 0.15s;
+  }
+
+  .qty-btn:hover { background: var(--crema); }
+
+  .qty-display {
+    font-size: 0.9rem;
+    font-weight: 700;
+    min-width: 16px;
+    text-align: center;
+  }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--rojo-andino);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+
+  .remove-btn:hover { background: #fef2f2; }
+
+  .cart-footer {
+    padding: 1.5rem;
+    border-top: 1px solid var(--crema-oscuro);
+    background: var(--crema);
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .cart-total span { font-weight: 700; color: var(--texto); }
+
+  .cart-total strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--tierra);
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSABuRbEjHmWAJysEe7-xv-F3tGCCF_OeZaYlJ7TNxkRw&s=10');
+    background-size:cover;
+    background-position:center;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .checkout-btn:hover { background: var(--verde-claro); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--texto);
+    background-image: url('https://statics.exitosanoticias.pe/2023/09/crop/64f1ccbdc6de8__940x492.webp');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    color: rgba(255,255,255,0.8);
+    padding: 3rem 2rem 2rem;
+  }
+
+  .footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--oro);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-col h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--oro); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSABuRbEjHmWAJysEe7-xv-F3tGCCF_OeZaYlJ7TNxkRw&s=10');
+    background-size:cover;
+    background-position:center;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 3000;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── SUCCESS MSG ── */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--verde-andes);
+  }
+
+  .success-msg h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nosotras-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .talleres-content { grid-template-columns: 1fr; }
+    .ubicacion-content { grid-template-columns: 1fr; }
+    .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+    .galeria-item:first-child { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .taller-cards { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 8px 20px var(--sombra);
+      gap: 1.2rem;
+      border-top: 1px solid var(--crema-oscuro);
+    }
+    .hamburger { display: flex; }
+    .hero-content { padding: 3rem 1.5rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .galeria-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .galeria-item:first-child { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .valores { grid-template-columns: 1fr; }
+  }
+
+  /* ── AUTH MODALS ── */
+  .auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,24,16,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 4000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .auth-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .auth-modal {
+    background: var(--blanco);
+    border-radius: 24px;
+    width: min(480px, 95vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(44,24,16,0.3);
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .auth-overlay.open .auth-modal {
+    transform: scale(1) translateY(0);
+  }
+  .auth-modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: var(--crema);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: var(--texto-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .auth-modal-close:hover { background: var(--crema-oscuro); }
+
+  .auth-logo {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .auth-logo-icon {
+    width: 56px;
+    height: 56px;
+    background: var(--tierra);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin: 0 auto 0.75rem;
+  }
+  .auth-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--tierra);
+    margin-bottom: 0.3rem;
+  }
+  .auth-subtitle {
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+  }
+
+  /* Role selector */
+  .role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .role-btn {
+    padding: 14px 10px;
+    border-radius: 14px;
+    border: 2px solid var(--crema-oscuro);
+    background: var(--crema);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .role-btn:hover { border-color: var(--tierra-claro); }
+  .role-btn.selected {
+    border-color: var(--tierra);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(166,27,27,0.1);
+  }
+  .role-btn-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+  .role-btn-label {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--texto);
+    display: block;
+  }
+  .role-btn-desc {
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+    display: block;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .role-btn.selected .role-btn-label { color: var(--tierra); }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.2rem 0;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--crema-oscuro);
+  }
+
+  .auth-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border: 1.5px solid var(--crema-oscuro);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .auth-tab {
+    flex: 1;
+    padding: 10px;
+    background: var(--crema);
+    border: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .auth-tab.active {
+    background: var(--tierra);
+    color: white;
+  }
+
+  .auth-form { display: flex; flex-direction: column; gap: 1rem; }
+  .auth-form .form-group { margin-bottom: 0; }
+  .auth-form .form-group label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--texto);
+    display: block;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+  }
+  .auth-form input, .auth-form select, .auth-form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--crema-oscuro);
+    border-radius: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texto);
+    background: var(--crema);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .auth-form input:focus, .auth-form select:focus, .auth-form textarea:focus {
+    border-color: var(--tierra);
+    background: white;
+  }
+  .auth-form textarea { resize: vertical; min-height: 80px; }
+
+  .auth-submit {
+    width: 100%;
+    background: var(--tierra);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+  .auth-submit:hover { background: var(--tierra-claro); transform: translateY(-2px); }
+
+  .auth-switch {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+  }
+  .auth-switch a {
+    color: var(--tierra);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .auth-switch a:hover { text-decoration: underline; }
+
+  /* ── NAV USER AREA ── */
+  .nav-auth-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .btn-login {
+    background: transparent;
+    color: var(--tierra);
+    border: 1.5px solid var(--tierra);
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-login:hover { background: var(--tierra); color: white; }
+  .btn-register {
+    background: var(--tierra);
+    color: white;
+    border: none;
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-register:hover { background: var(--tierra-claro); }
+
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--crema);
+    border: 1.5px solid var(--crema-oscuro);
+    border-radius: 30px;
+    padding: 5px 14px 5px 6px;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .user-chip:hover { border-color: var(--tierra); }
+  .user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--tierra);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .user-chip-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--texto);
+  }
+  .user-chip-role {
+    font-size: 0.7rem;
+    color: var(--texto-suave);
+    display: block;
+    line-height: 1;
+  }
+
+  .user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(44,24,16,0.15);
+    border: 1px solid var(--crema-oscuro);
+    min-width: 220px;
+    z-index: 5000;
+    overflow: hidden;
+    display: none;
+  }
+  .user-dropdown.open { display: block; }
+  .user-dropdown-header {
+    padding: 1rem;
+    background: var(--crema);
+    border-bottom: 1px solid var(--crema-oscuro);
+  }
+  .user-dropdown-header strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--texto);
+  }
+  .user-dropdown-header span {
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+  .user-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 1rem;
+    font-size: 0.88rem;
+    color: var(--texto);
+    cursor: pointer;
+    transition: background 0.15s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'Lato', sans-serif;
+  }
+  .user-dropdown-item:hover { background: var(--crema); }
+  .user-dropdown-item.danger { color: var(--rojo-andino); }
+  .user-dropdown-sep {
+    height: 1px;
+    background: var(--crema-oscuro);
+    margin: 4px 0;
+  }
+
+  /* ── VENDOR DASHBOARD PANEL ── */
+  .vendor-panel-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,24,16,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 3500;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .vendor-panel-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .vendor-panel {
+    background: white;
+    width: min(520px, 100vw);
+    height: 100vh;
+    box-shadow: 4px 0 30px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  .vendor-panel-overlay.open .vendor-panel {
+    transform: translateX(0);
+  }
+  .vendor-panel-header {
+    padding: 1.5rem;
+    background: var(--tierra);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .vendor-panel-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+  }
+  .vendor-panel-header .close-btn { color: rgba(255,255,255,0.8); }
+  .vendor-panel-header .close-btn:hover { background: rgba(255,255,255,0.15); }
+
+  .vendor-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--crema-oscuro);
+    background: var(--crema);
+  }
+  .vtab {
+    flex: 1;
+    padding: 12px 8px;
+    border: none;
+    background: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .vtab.active { color: var(--tierra); border-bottom-color: var(--tierra); background: white; }
+
+  .vendor-content { padding: 1.5rem; flex: 1; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--crema);
+    border-radius: 14px;
+    padding: 1rem;
+    border-left: 3px solid var(--tierra);
+  }
+  .stat-card .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--tierra);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-card .stat-label {
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .vendor-product-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .vendor-product-item {
+    display: flex;
+    gap: 12px;
+    background: var(--crema);
+    border-radius: 12px;
+    padding: 12px;
+    align-items: center;
+  }
+  .vendor-product-item img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .vendor-product-info { flex: 1; }
+  .vendor-product-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--texto);
+    margin-bottom: 2px;
+  }
+  .vendor-product-price {
+    font-size: 0.82rem;
+    color: var(--tierra);
+    font-weight: 700;
+  }
+  .vendor-product-status {
+    font-size: 0.72rem;
+    color: var(--verde-andes);
+    background: #eaf4ee;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: inline-block;
+    margin-top: 3px;
+  }
+  .vendor-product-actions { display: flex; gap: 6px; }
+  .vp-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--crema-oscuro);
+    background: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    transition: all 0.15s;
+    color: var(--texto);
+  }
+  .vp-btn:hover { background: var(--tierra); color: white; border-color: var(--tierra); }
+  .vp-btn.danger { color: var(--rojo-andino); }
+  .vp-btn.danger:hover { background: var(--rojo-andino); color: white; border-color: var(--rojo-andino); }
+
+  .upload-zone {
+    border: 2px dashed var(--crema-oscuro);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    margin-bottom: 1.2rem;
+  }
+  .upload-zone:hover { border-color: var(--tierra); background: var(--crema); }
+  .upload-zone-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+  .upload-zone-text { font-size: 0.88rem; color: var(--texto-suave); }
+  .upload-zone-text strong { color: var(--tierra); }
+  .img-preview-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .img-preview { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 2px solid var(--crema-oscuro); }
+
+  /* Buyer orders */
+  .order-item {
+    background: var(--crema);
+    border-radius: 14px;
+    padding: 1.2rem;
+    margin-bottom: 0.75rem;
+    border-left: 3px solid var(--verde-andes);
+  }
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+  }
+  .order-id { font-weight: 700; font-size: 0.85rem; color: var(--texto); }
+  .order-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+  }
+  .order-status.en-camino { background: #FFF3CD; color: #856404; }
+  .order-status.entregado { background: #D1FAE5; color: #065F46; }
+  .order-status.pendiente { background: #FEE2E2; color: #991B1B; }
+  .order-products { font-size: 0.83rem; color: var(--texto-suave); }
+  .order-total { font-weight: 700; color: var(--tierra); margin-top: 6px; font-size: 0.9rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    margin-bottom: 1rem;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-icon">🦙</div>
+    <div>
+      <div class="nav-logo-text">Pumaq Live</div>
+      <div class="nav-logo-sub">Artesanías Cusqueñas</div>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#nosotras">Nosotras</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#talleres">Talleres</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+  </ul>
+
+  <!-- Zona derecha: carrito + autenticación -->
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()" aria-label="Carrito">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- Sin sesión -->
+    <div class="nav-auth-area" id="navAuthArea">
+      <button class="btn-login" onclick="openAuth('login')">Iniciar sesión</button>
+      <button class="btn-register" onclick="openAuth('register')">Registrarse</button>
+    </div>
+
+    <!-- Con sesión -->
+    <div id="navUserArea" style="display:none; position:relative;">
+      <button class="user-chip" onclick="toggleUserDropdown()" id="userChip">
+        <div class="user-avatar" id="userAvatar">👤</div>
+        <div class="user-chip-info">
+          <span class="user-chip-name" id="userChipName">Usuario</span>
+          <span class="user-chip-role" id="userChipRole">Comprador/a</span>
+        </div>
+        <span style="font-size:0.65rem;color:var(--texto-suave);margin-left:2px;">▾</span>
+      </button>
+
+      <div class="user-dropdown" id="userDropdown">
+        <div class="user-dropdown-header">
+          <strong id="ddName">Usuario</strong>
+          <span id="ddEmail">email@ejemplo.com</span>
+        </div>
+        <button class="user-dropdown-item" id="ddPanelBtn" onclick="openVendorPanel(); closeUserDropdown();" style="display:none;">
+          🧵 Mi panel de vendedora
+        </button>
+        <button class="user-dropdown-item" onclick="openBuyerPanel(); closeUserDropdown();">
+          🛍️ Mis pedidos
+        </button>
+        <div class="user-dropdown-sep"></div>
+        <button class="user-dropdown-item danger" onclick="logout()">
+          🚪 Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="inicio" class="hero">
+  <div class="hero-bg"></div>
+  <!-- pattern removed for minimalism -->
+  <div class="hero-content">
+    <div class="hero-badge">✨ Hecho a mano con amor</div>
+    <h1 class="hero-title">
+      Arte que nace<br>
+      de manos <em>andinas</em>
+    </h1>
+    <p class="hero-subtitle">
+      Pumaq Live es una empresa liderada por mujeres emprendedoras de Chincheros. 
+      Cada chalina, poncho y tejido lleva el espíritu de los Andes y la tradición ancestral de nuestras artesanas.
+    </p>
+    <div class="hero-ctas">
+      <a href="#productos" class="btn-primary">Ver Productos</a>
+      <a href="#talleres" class="btn-outline">Reservar Taller</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span style="text-transform:uppercase;letter-spacing:2px;font-size:0.7rem;">Descubre</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── NOSOTRAS ── -->
+<section id="nosotras">
+  <div class="nosotras-grid">
+    <div class="nosotras-img">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShelP4Jqhb0GOUgIwVKUORzc4qN9W2tkqRoKiskeHobG9q1W4dyivOPP8&s=10" alt="Artesanas de Pumaq Live tejiendo">
+    </div>
+    <div class="nosotras-text">
+      <div class="section-tag">Nuestra historia</div>
+      <h2>Mujeres que tejen el futuro</h2>
+      <p>
+        Pumaq Live -- "Casa del Puma" en quechua -- nació del sueño de un grupo de mujeres artesanas de Chincheros, 
+        una comunidad ubicada junto a la hermosa laguna Puray, en Lima, Perú.
+      </p>
+      <p>
+        Cada pieza que creamos es una conversación entre la tradición ancestral y el presente. 
+        Usamos lana de alpaca y oveja, teñida con colores naturales de nuestra tierra, 
+        para dar vida a chalinas, ponchos, mantas y mucho más.
+      </p>
+      <p>
+        Creemos que el arte artesanal no solo es un oficio, sino una forma de preservar 
+        nuestra identidad cultural y de crear oportunidades para las mujeres de nuestra comunidad.
+      </p>
+      <div class="valores">
+        <div class="valor-item">
+          <strong>🌿 Natural</strong>
+          <span>Fibras y tintes 100% naturales</span>
+        </div>
+        <div class="valor-item">
+          <strong>👐 Hecho a mano</strong>
+          <span>Cada pieza es única</span>
+        </div>
+        <div class="valor-item">
+          <strong>♀️ Liderado por mujeres</strong>
+          <span>Empoderamiento femenino</span>
+        </div>
+        <div class="valor-item">
+          <strong>🏔️ Tradición andina</strong>
+          <span>Técnicas ancestrales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTOS ── -->
+<section id="productos">
+  <div class="section-header">
+    <div class="section-tag">Tienda</div>
+    <h2 class="section-title">Nuestros productos artesanales</h2>
+    <p class="section-desc">Cada pieza está tejida a mano con técnicas ancestrales andinas. Colores vivos, fibras naturales, arte hecho con alma.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="product-filters">
+    <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filterProducts('chalinas', this)">Chalinas</button>
+    <button class="filter-btn" onclick="filterProducts('ponchos', this)">Ponchos</button>
+    <button class="filter-btn" onclick="filterProducts('bolsos', this)">Bolsos & Mochilas</button>
+    <button class="filter-btn" onclick="filterProducts('mantas', this)">Mantas</button>
+    <button class="filter-btn" onclick="filterProducts('gorros', this)">Gorros & Guantes</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ── TALLERES ── -->
+<section id="talleres">
+  <div class="section-header">
+    <div class="section-tag">Talleres Vivenciales</div>
+    <h2 class="section-title">Aprende las técnicas ancestrales de Chinchero</h2>
+    <p class="section-desc">Vive una experiencia única aprendiendo técnicas ancestrales de las manos de nuestras artesanas en Chincheros.</p>
+    <div class="divider" style="background: linear-gradient(90deg, var(--oro), white);"></div>
+  </div>
+
+  <div class="taller-cards">
+    <div class="taller-card">
+      <span class="taller-card-icon">🧶</span>
+      <h4>Tejido en telar</h4>
+      <p>Aprende a usar el telar de cintura andino, una técnica milenaria que aún vive en nuestras manos.</p>
+    </div>
+    <div class="taller-card">
+      <span class="taller-card-icon">🎨</span>
+      <h4>Tinte natural</h4>
+      <p>Descubre cómo extraer colores vibrantes de plantas, minerales y semillas de los Andes.</p>
+    </div>
+    <div class="taller-card">
+      <span class="taller-card-icon">🧵</span>
+      <h4>Bordado andino</h4>
+      <p>Domina los puntos tradicionales y lleva a casa una pieza bordada por ti mismo.</p>
+    </div>
+  </div>
+
+  <div class="talleres-content" style="margin-top: 3rem;">
+    <div class="taller-info">
+      <h3>¿Por qué vivir esta experiencia?</h3>
+      <p>
+        Nuestros talleres se realizan en pleno corazón de Chincheros, 
+        al lado de la laguna Puray, rodeados de paisajes andinos incomparables.
+        Son una oportunidad única de conectar con la cultura viva de nuestro pueblo.
+      </p>
+      <p>
+        Todas las ganancias apoyan directamente a las artesanas y sus familias.
+      </p>
+      <ul class="taller-features">
+        <li><div class="feature-dot"></div>Duración: 3 a 5 horas por taller</li>
+        <li><div class="feature-dot"></div>Grupos pequeños: máx. 8 personas</li>
+        <li><div class="feature-dot"></div>Incluye materiales y refrigerio andino</li>
+        <li><div class="feature-dot"></div>Disponible en español e inglés</li>
+        <li><div class="feature-dot"></div>Te llevas tu propia creación a casa</li>
+        <li><div class="feature-dot"></div>Precio: desde S/ 80 por persona</li>
+      </ul>
+    </div>
+
+    <div class="reserva-form">
+      <h3>🎟️ Reserva tu taller</h3>
+      <div id="formContent">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="rNombre" placeholder="Tu nombre">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="rEmail" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" id="rTel" placeholder="+51 999 000 000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de taller</label>
+            <select id="rTaller">
+              <option value="">Selecciona...</option>
+              <option>Tejido en telar</option>
+              <option>Tinte natural</option>
+              <option>Bordado andino</option>
+              <option>Taller completo (todo el día)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Número de personas</label>
+            <select id="rPersonas">
+              <option>1 persona</option>
+              <option>2 personas</option>
+              <option>3 personas</option>
+              <option>4-6 personas</option>
+              <option>7-8 personas</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Fecha preferida</label>
+          <input type="date" id="rFecha">
+        </div>
+        <div class="form-group">
+          <label>Mensaje o comentarios (opcional)</label>
+          <textarea id="rMensaje" placeholder="¿Tienes alguna pregunta o necesidad especial?"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitReserva()">✉️ Enviar solicitud de reserva</button>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <div style="font-size:3rem;margin-bottom:0.5rem;">🎉</div>
+        <h4>¡Reserva recibida!</h4>
+        <p>Te contactaremos en menos de 24 horas para confirmar tu taller. ¡Nos emociona conocerte!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALERÍA ── -->
+<section id="galeria">
+  <div class="section-header">
+    <div class="section-tag">Galería</div>
+    <h2 class="section-title">El arte que creamos</h2>
+    <p class="section-desc">Imágenes de nuestro trabajo, nuestra tierra y nuestra gente.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="galeria-grid" style="max-width:1200px;margin:0 auto;">
+    <div class="galeria-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLjIzC4yqSh77hwrTOK72qy-l7b4EtlyBmqBdeZym_TA&s=10" alt="Tejido andino colorido" style="min-height:360px;">
+    </div>
+    <div class="galeria-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSABuRbEjHmWAJysEe7-xv-F3tGCCF_OeZaYlJ7TNxkRw&s=10" alt="Artesana tejiendo">
+    </div>
+    <div class="galeria-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFn8ssMzPeKSArHr5ks6JW4Sdnjwh8BE5P7PBusiycaA&s=10" alt="Lana de colores">
+    </div>
+    <div class="galeria-item">
+      <img src="https://www.wamanadventures.com/blog/wp-content/uploads/2025/04/This-Chinchero-lagoon-is-one-of-the-main-attractions-of-the-area.-Waman-Adventures.webp" alt="Paisaje andino Chincheros">
+    </div>
+    <div class="galeria-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHsLGi4u7EmachjDWSihrGkOWViGDANKgd0KkjzzMLxnyejlvx-LcamFlK&s=10" alt="Chalinas coloridas">
+    </div>
+  </div>
+</section>
+
+<!-- ── UBICACIÓN ── -->
+<section id="ubicacion">
+  <div class="section-header">
+    <div class="section-tag">Encuéntranos</div>
+    <h2 class="section-title">Visítanos en Chincheros</h2>
+    <p class="section-desc">Estamos al lado de la laguna Puray, rodeados de la naturaleza andina más hermosa.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="ubicacion-content">
+    <div class="info-card">
+      <h3>📍 Información de contacto</h3>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <strong>Dirección</strong>
+          <span>Comunidad de Chincheros, al lado de la laguna Puray<br>Distrito de Comas / Carabayllo, Lima, Perú</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <strong>Teléfono / WhatsApp</strong>
+          <span>+51 999 000 000</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📧</div>
+        <div>
+          <strong>Correo electrónico</strong>
+          <span>hola@pumaqlive.pe</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <strong>Horario de atención</strong>
+          <span>Lunes a Sábado: 8:00 am – 6:00 pm<br>Domingos: 9:00 am – 3:00 pm</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">🚌</div>
+        <div>
+          <strong>¿Cómo llegar?</strong>
+          <span>Desde Lima Centro: Tomar ruta a Comas – Carabayllo en dirección a Chincheros. Pregunta por la laguna Puray.</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div>
+          <strong>Síguenos en redes</strong>
+          <span>@pumaqlive en Instagram y Facebook</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder">
+  <a href="https://maps.app.goo.gl/YXy9k81eMg9XkXzc8"
+     target="_blank"
+     style="text-decoration:none; width:100%; height:400px; display:flex; align-items:center; justify-content:center;">
+    📍 Ver ubicación en Google Maps
+  </a>
+</div>
+ 
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🦙 Pumaq Live</h3>
+      <p>Casa del Puma. Artesanías andinas hechas a mano por mujeres emprendedoras de Chincheros, Lima, Perú. Tradición, cultura y amor en cada tejido.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Tienda</h4>
+      <ul>
+        <li><a href="#productos">Chalinas</a></li>
+        <li><a href="#productos">Ponchos</a></li>
+        <li><a href="#productos">Mantas</a></li>
+        <li><a href="#productos">Bolsos</a></li>
+        <li><a href="#productos">Gorros</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Experiencias</h4>
+      <ul>
+        <li><a href="#talleres">Taller de tejido</a></li>
+        <li><a href="#talleres">Tinte natural</a></li>
+        <li><a href="#talleres">Bordado andino</a></li>
+        <li><a href="#talleres">Día completo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#nosotras">Nuestra historia</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#ubicacion">Contacto</a></li>
+        <li><a href="#ubicacion">Cómo llegar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Pumaq Live – Todos los derechos reservados</span>
+    <span>Hecho con ❤️ en Chincheros, Lima, Perú</span>
+  </div>
+</footer>
+
+<!-- ── CARRITO MODAL ── -->
+<div class="modal-overlay" id="cartOverlay" onclick="closeCartOnOverlay(event)">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>🛒 Tu carrito</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🧺</div>
+        <p>Tu carrito está vacío</p>
+        <p style="font-size:0.85rem;margin-top:6px;color:#999;">Agrega productos de nuestra tienda</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">S/ 0.00</strong>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">✅ Finalizar pedido por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── FLOATING VENDOR BTN (solo visible para vendedoras) ── -->
+<button id="floatVendorBtn" onclick="openVendorPanel()" title="Agregar producto a la tienda"
+  style="display:none;position:fixed;bottom:2rem;right:2rem;z-index:2000;
+    background:var(--tierra);color:white;border:none;width:60px;height:60px;
+    border-radius:50%;font-size:1.6rem;cursor:pointer;box-shadow:0 4px 20px rgba(166,27,27,0.4);
+    transition:transform 0.2s,box-shadow 0.2s;" 
+  onmouseover="this.style.transform='scale(1.1)'"
+  onmouseout="this.style.transform='scale(1)'">
+  ➕
+</button>
+
+<script>
+/* ── DATA ── */
+let products = [
+  {
+    id: 1, cat: 'chalinas',
+    name: 'Chalina Multicolor Andina',
+    desc: 'Tejida en lana de alpaca con diseños geométricos tradicionales. Suave y abrigadora.',
+    price: 65,
+    badge: '⭐ Más vendida',
+    img: 'https://i0.wp.com/kawsaypacha.com/wp-content/uploads/2021/01/IMG_20210126_181524-scaled.jpg?fit=600%2C492&ssl=1'
+  },
+  {
+    id: 2, cat: 'ponchos',
+    name: 'Poncho Inca Marrón',
+    desc: 'Poncho artesanal en lana de oveja, tinte natural de tierra y cacao. Unisex.',
+    price: 180,
+    img: 'https://qoripuskay.com/wp-content/uploads/2024/11/poncho-andino.webp'
+  },
+  {
+    id: 3, cat: 'bolsos',
+    name: 'Mochila Wayuu Colorida',
+    desc: 'Tejida a mano con hilo encerado resistente. Ideal para el día a día.',
+    price: 95,
+    badge: '🔥 Nuevo',
+    img: 'https://www.lamamita.es/storage/prodotto/16933/conversions/andino-ethnic-backpack-large.jpg'
+  },
+  {
+    id: 4, cat: 'mantas',
+    name: 'Manta Andina Reversible',
+    desc: 'Manta grande en alpaca con dos caras: un diseño para cada día.',
+    price: 220,
+    img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfOVW6M6MN7f7VFwGSRrWcdhuGmGQ_XTatbjPlTxr2CqmvixSNYuHR01E&s=10'
+  },
+  {
+    id: 5, cat: 'gorros',
+    name: 'Gorro Chullo Tradicional',
+    desc: 'El clásico chullo andino, tejido con lana natural y adornos de borlas.',
+    price: 45,
+    img: 'https://qoripuskay.com/wp-content/uploads/2024/11/gorra-de-chinchero.webp'
+  },
+  {
+    id: 6, cat: 'chalinas',
+    name: 'Chalina Flores del Ande',
+    desc: 'Diseño floral bordado sobre chalina base crema. Delicada y elegante.',
+    price: 75,
+    img: 'https://qoripuskay.com/wp-content/uploads/2024/11/chalina-andina.webp'
+  },
+  {
+    id: 7, cat: 'bolsos',
+    name: 'Cartera Tejida Pequeña',
+    desc: 'Cartera tipo clutch, tejida a mano con cierre de madera artesanal.',
+    price: 55,
+    badge: '🔥 Nuevo',
+    img: 'https://qoripuskay.com/wp-content/uploads/2024/11/IMG_2969.webp'
+  },
+  {
+    id: 8, cat: 'ponchos',
+    name: 'Poncho Rojo Ceremonial',
+    desc: 'Poncho inspirado en los diseños ceremoniales andinos. Pieza de colección.',
+    price: 250,
+    img: 'https://static.wixstatic.com/media/d144bc_10acc81d6cb54672bc66458a4c1a42ad~mv2.jpg/v1/fill/w_441,h_802,al_c,lg_1,q_80,enc_avif,quality_auto/d144bc_10acc81d6cb54672bc66458a4c1a42ad~mv2.jpg'
+  },
+];
+
+let cart = [];
+let currentFilter = 'todos';
+
+/* ── RENDER PRODUCTS ── */
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'todos' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-cat="${p.cat}">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22><rect fill=%22%23EDE4D0%22 width=%22300%22 height=%22300%22/><text x=%2250%%25%22 y=%2250%%25%22 font-size=%2248%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>🧣</text></svg>'">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        ${p.vendedora ? `<span class="product-badge" style="top:auto;bottom:8px;background:var(--verde-andes);">🧵 ${p.vendedora}</span>` : ''}
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        ${p.material ? `<div style="font-size:0.75rem;color:var(--texto-suave);margin-top:4px;">🌿 ${p.material}</div>` : ''}
+        <div class="product-footer">
+          <div>
+            <div class="product-price">S/ ${p.price}</div>
+            ${p.stock !== undefined ? `<div style="font-size:0.72rem;color:${p.stock > 0 ? 'var(--verde-andes)' : 'var(--rojo-andino)'};font-weight:700;">${p.stock > 0 ? '✅ En stock ('+p.stock+')' : '❌ Agotado'}</div>` : ''}
+          </div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})" ${p.stock === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>
+            🛒 Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(filter);
+}
+
+renderProducts('todos');
+
+/* ── CART ── */
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`✅ "${product.name}" añadido al carrito`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('cartTotal').textContent = `S/ ${total.toFixed(2)}`;
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🧺</div>
+        <p>Tu carrito está vacío</p>
+        <p style="font-size:0.85rem;margin-top:6px;color:#999;">Agrega productos de nuestra tienda</p>
+      </div>`;
+    footerEl.style.display = 'none';
+  } else {
+    itemsEl.innerHTML = cart.map(c => `
+      <div class="cart-item">
+        <img src="${c.img}" alt="${c.name}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${c.name}</div>
+          <div class="cart-item-price">S/ ${c.price} c/u</div>
+          <div class="cart-item-controls">
+            <button class="qty-btn" onclick="changeQty(${c.id}, -1)">−</button>
+            <span class="qty-display">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id}, +1)">+</button>
+          </div>
+        </div>
+        <button class="remove-btn" onclick="removeFromCart(${c.id})" title="Eliminar">🗑️</button>
+      </div>
+    `).join('');
+    footerEl.style.display = 'block';
+  }
+}
+
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeCartOnOverlay(e) {
+  if (e.target === document.getElementById('cartOverlay')) closeCart();
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  // Guardar pedido en BD admin
+  adminDB_addOrder({
+    id: 'PQ-' + Date.now(),
+    usuario: currentUser ? currentUser.nombre : 'Invitado',
+    email:   currentUser ? currentUser.email  : 'sin cuenta',
+    items:   cart.map(c => ({ name: c.name, qty: c.qty, price: c.price })),
+    total:   total,
+    fecha:   new Date().toLocaleString('es-PE'),
+    estado:  'Pendiente'
+  });
+  let msg = '¡Hola Pumaq Live! Quiero realizar el siguiente pedido:\n\n';
+  cart.forEach(c => {
+    msg += `• ${c.name} x${c.qty} = S/ ${(c.price * c.qty).toFixed(2)}\n`;
+  });
+  msg += `\n*Total: S/ ${total.toFixed(2)}*\n\n¿Me pueden confirmar disponibilidad? 🙏`;
+  const url = `https://wa.me/51999000000?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ── RESERVA ── */
+function submitReserva() {
+  const nombre = document.getElementById('rNombre').value.trim();
+  const email = document.getElementById('rEmail').value.trim();
+  const taller = document.getElementById('rTaller').value;
+  const fecha = document.getElementById('rFecha').value;
+
+  if (!nombre || !email || !taller || !fecha) {
+    showToast('⚠️ Por favor completa los campos requeridos');
+    return;
+  }
+
+  document.getElementById('formContent').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.style.boxShadow = '0 4px 20px rgba(44,24,16,0.12)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+/* ── MIN DATE FOR RESERVA ── */
+const fechaInput = document.getElementById('rFecha');
+const today = new Date().toISOString().split('T')[0];
+fechaInput.min = today;
+</script>
+</body>
+</html>
+<!-- injected nav-right + auth overrides -->
+<style>
+  nav { justify-content: space-between; gap: 1rem; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .cart-btn { white-space: nowrap; }
+  .nav-auth-area { display: flex; align-items: center; gap: 0.5rem; }
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--crema);
+    border: 1.5px solid var(--crema-oscuro);
+    border-radius: 30px;
+    padding: 5px 12px 5px 5px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .user-chip:hover { border-color: var(--tierra); }
+  .user-chip-info { display: flex; flex-direction: column; line-height: 1.15; }
+  .user-chip-name { font-size: 0.82rem; font-weight: 700; color: var(--texto); }
+  .user-chip-role { font-size: 0.68rem; color: var(--texto-suave); }
+  @media (max-width:768px) {
+    .nav-right { gap: 0.4rem; }
+    .btn-login { display: none; }
+    .btn-register { padding: 6px 12px; font-size: 0.78rem; }
+    .user-chip-info { display: none; }
+  }
+</style>
+
+<!-- ══════════════════════════════════════
+     MODAL: INICIO DE SESIÓN / REGISTRO
+═══════════════════════════════════════════ -->
+<div class="auth-overlay" id="authOverlay" onclick="closeAuthOnOverlay(event)" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-modal" id="authModal">
+    <button class="auth-modal-close" onclick="closeAuth()" aria-label="Cerrar">✕</button>
+
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🦙</div>
+      <h2 class="auth-title" id="authTitle">Bienvenida a Pumaq Live</h2>
+      <p class="auth-subtitle" id="authSubtitle">Elige cómo quieres participar</p>
+    </div>
+
+    <!-- Selector de rol (visible solo en registro) -->
+    <div id="roleSelector" style="display:none;">
+      <p style="font-size:0.82rem;font-weight:700;color:var(--texto-suave);text-align:center;margin-bottom:0.75rem;letter-spacing:1px;text-transform:uppercase;">¿Cómo quieres unirte?</p>
+      <div class="role-selector">
+        <button class="role-btn selected" id="roleComprador" onclick="selectRole('comprador')">
+          <span class="role-btn-icon">🛍️</span>
+          <span class="role-btn-label">Comprador/a</span>
+          <span class="role-btn-desc">Explora y compra artesanías únicas</span>
+        </button>
+        <button class="role-btn" id="roleVendedor" onclick="selectRole('vendedor')">
+          <span class="role-btn-icon">🧵</span>
+          <span class="role-btn-label">Emprendedora</span>
+          <span class="role-btn-desc">Publica y vende tus productos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs login / registro -->
+    <div class="auth-tabs" id="authTabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Iniciar sesión</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Registrarse</button>
+    </div>
+
+    <!-- FORM LOGIN -->
+    <div id="formLogin" class="auth-form">
+      <div class="form-group">
+        <label for="loginEmail">Correo electrónico</label>
+        <input type="email" id="loginEmail" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="loginPass">Contraseña</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="auth-submit" onclick="doLogin()">Iniciar sesión</button>
+      <p class="auth-switch">¿Aún no tienes cuenta? <a onclick="switchTab('register')">Regístrate aquí</a></p>
+    </div>
+
+    <!-- FORM REGISTRO -->
+    <div id="formRegister" class="auth-form" style="display:none;">
+      <div class="form-group">
+        <label for="regNombre">Nombre completo</label>
+        <input type="text" id="regNombre" placeholder="Ej: María Condori" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="regEmail">Correo electrónico</label>
+        <input type="email" id="regEmail" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="regPass">Contraseña</label>
+        <input type="password" id="regPass" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+      </div>
+      <!-- Extra solo para vendedoras -->
+      <div id="vendorExtra" style="display:none;">
+        <div class="auth-divider">Información de tu tienda</div>
+        <div class="form-group">
+          <label for="regTienda">Nombre de tu tienda o taller</label>
+          <input type="text" id="regTienda" placeholder="Ej: Tejidos Condori">
+        </div>
+        <div class="form-group">
+          <label for="regEspecialidad">Especialidad artesanal</label>
+          <select id="regEspecialidad">
+            <option value="">Selecciona tu especialidad...</option>
+            <option>Tejidos en lana de alpaca</option>
+            <option>Tejidos en lana de oveja</option>
+            <option>Bordado andino</option>
+            <option>Cestería y fibras naturales</option>
+            <option>Cerámica andina</option>
+            <option>Bisutería y joyería</option>
+            <option>Otros productos artesanales</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regBio">Cuéntanos sobre ti (opcional)</label>
+          <textarea id="regBio" placeholder="¿Hace cuánto tejes? ¿Qué te inspira? Tu historia importa..."></textarea>
+        </div>
+      </div>
+      <button class="auth-submit" onclick="doRegister()">Crear mi cuenta</button>
+      <p class="auth-switch">¿Ya tienes cuenta? <a onclick="switchTab('login')">Inicia sesión</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PANEL: VENDEDORA / EMPRENDEDORA
+═══════════════════════════════════════════ -->
+<div class="vendor-panel-overlay" id="vendorPanelOverlay" onclick="closeVendorOnOverlay(event)">
+  <div class="vendor-panel" id="vendorPanelEl">
+    <div class="vendor-panel-header">
+      <h2>🧵 Mi panel de vendedora</h2>
+      <button class="close-btn" onclick="closeVendorPanel()">✕</button>
+    </div>
+
+    <div class="vendor-tabs">
+      <button class="vtab active" id="vtab-resumen"    onclick="switchVtab('resumen')">📊 Resumen</button>
+      <button class="vtab"        id="vtab-productos"  onclick="switchVtab('productos')">📦 Productos</button>
+      <button class="vtab"        id="vtab-subir"      onclick="switchVtab('subir')">➕ Subir</button>
+    </div>
+
+    <!-- Tab: Resumen -->
+    <div class="vendor-content" id="vcontent-resumen">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="vStatProductos">0</span>
+          <span class="stat-label">Productos publicados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">S/ <span id="vStatVentas">0</span></span>
+          <span class="stat-label">Ventas estimadas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="vStatPedidos">3</span>
+          <span class="stat-label">Pedidos recibidos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">⭐ 4.9</span>
+          <span class="stat-label">Calificación</span>
+        </div>
+      </div>
+      <span class="section-label">Actividad reciente</span>
+      <div style="background:var(--crema);border-radius:12px;padding:1rem;font-size:0.85rem;color:var(--texto-suave);">
+        <p>🛍️ <strong>Nuevo pedido</strong> — Chalina Multicolor · hace 2h</p>
+        <p style="margin-top:8px;">⭐ <strong>Nueva reseña 5 estrellas</strong> — Poncho Rojo Ceremonial · hace 1d</p>
+        <p style="margin-top:8px;">👁️ <strong>47 visitas</strong> a tus productos hoy</p>
+      </div>
+    </div>
+
+    <!-- Tab: Mis productos -->
+    <div class="vendor-content" id="vcontent-productos" style="display:none;">
+      <span class="section-label">Tus productos publicados</span>
+      <div class="vendor-product-list" id="vendorProductList">
+        <p style="color:var(--texto-suave);font-size:0.88rem;text-align:center;padding:2rem 0;">Aún no has publicado ningún producto.<br>¡Sube el primero!</p>
+      </div>
+    </div>
+
+    <!-- Tab: Subir producto -->
+    <div class="vendor-content" id="vcontent-subir" style="display:none;">
+      <span class="section-label">Publicar nuevo producto</span>
+
+      <!-- Zona imagen -->
+      <div id="uploadZone" class="upload-zone" onclick="document.getElementById('imgInput').click()">
+        <span class="upload-zone-icon" id="uploadIcon">📷</span>
+        <p class="upload-zone-text" id="uploadText">Haz clic para subir la foto de tu producto<br><strong>JPG, PNG o WEBP · Máx. 5 MB</strong></p>
+        <input type="file" id="imgInput" accept="image/*" style="display:none;" onchange="previewImages(this)">
+      </div>
+      <div class="img-preview-wrap" id="imgPreviewWrap"></div>
+
+      <div class="auth-form" style="margin-top:0.5rem;">
+        <div class="form-group">
+          <label>Nombre del producto *</label>
+          <input type="text" id="vpNombre" placeholder="Ej: Chalina Multicolor Andina">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="form-group">
+            <label>Categoría *</label>
+            <select id="vpCategoria">
+              <option value="">Categoría...</option>
+              <option value="chalinas">🧣 Chalinas</option>
+              <option value="ponchos">🧥 Ponchos</option>
+              <option value="bolsos">👜 Bolsos & Mochilas</option>
+              <option value="mantas">🛏️ Mantas</option>
+              <option value="gorros">🎩 Gorros & Guantes</option>
+              <option value="otros">🎨 Otros</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Precio (S/) *</label>
+            <input type="number" id="vpPrecio" placeholder="Ej: 65" min="1" step="0.50">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Material principal</label>
+          <input type="text" id="vpMaterial" placeholder="Ej: Lana de alpaca, tinte natural">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+          <div class="form-group">
+            <label>Stock disponible</label>
+            <input type="number" id="vpStock" placeholder="Ej: 5" min="0" value="1">
+          </div>
+          <div class="form-group">
+            <label>Técnica de tejido</label>
+            <select id="vpTecnica">
+              <option value="">Técnica...</option>
+              <option>Tejido a mano</option>
+              <option>Bordado andino</option>
+              <option>Crochet</option>
+              <option>Macramé</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción del producto *</label>
+          <textarea id="vpDesc" placeholder="Cuéntale al comprador: ¿qué lo hace especial? ¿colores disponibles? ¿tallas? ¿proceso de elaboración?" style="min-height:90px;"></textarea>
+        </div>
+
+        <button class="auth-submit" onclick="publishProduct()" style="font-size:1rem;padding:15px;">
+          🌟 Publicar en la tienda
+        </button>
+        <p style="text-align:center;font-size:0.78rem;color:var(--texto-suave);margin-top:0.5rem;">
+          Tu producto aparecerá inmediatamente en la tienda principal
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PANEL: COMPRADOR — MIS PEDIDOS
+═══════════════════════════════════════════ -->
+<div class="vendor-panel-overlay" id="buyerPanelOverlay" onclick="closeBuyerOnOverlay(event)">
+  <div class="vendor-panel" id="buyerPanelEl">
+    <div class="vendor-panel-header">
+      <h2>🛍️ Mis pedidos</h2>
+      <button class="close-btn" onclick="closeBuyerPanel()">✕</button>
+    </div>
+    <div class="vendor-content">
+      <span class="section-label">Historial de compras</span>
+      <div class="order-item">
+        <div class="order-header">
+          <span class="order-id">#PQ-00124</span>
+          <span class="order-status en-camino">En camino</span>
+        </div>
+        <p class="order-products">🧣 Chalina Multicolor Andina × 1 · 🎩 Gorro Chullo × 2</p>
+        <p class="order-total">Total: S/ 155.00</p>
+      </div>
+      <div class="order-item">
+        <div class="order-header">
+          <span class="order-id">#PQ-00098</span>
+          <span class="order-status entregado">Entregado</span>
+        </div>
+        <p class="order-products">🧥 Poncho Rojo Ceremonial × 1</p>
+        <p class="order-total">Total: S/ 250.00</p>
+      </div>
+      <div class="order-item" style="border-left-color:var(--crema-oscuro);">
+        <div class="order-header">
+          <span class="order-id">#PQ-00071</span>
+          <span class="order-status pendiente">Pendiente</span>
+        </div>
+        <p class="order-products">👜 Mochila Wayuu Colorida × 1</p>
+        <p class="order-total">Total: S/ 95.00</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════
+   AUTH STATE
+══════════════════════════════ */
+let currentUser = null;
+let selectedRole = 'comprador';
+let vendorProducts = [];
+
+const DEMO_USERS = [
+  { email:'maria@pumaq.pe',   pass:'123456', nombre:'María Condori',   rol:'vendedor',  tienda:'Tejidos Condori' },
+  { email:'ana@pumaq.pe',     pass:'123456', nombre:'Ana Quispe',      rol:'vendedor',  tienda:'Arte Quispe'     },
+  { email:'pedro@mail.com',   pass:'123456', nombre:'Pedro Vargas',    rol:'comprador'                           },
+];
+
+/* ── Open/close auth modal ── */
+function openAuth(tab) {
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  switchTab(tab);
+}
+function closeAuth() {
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeAuthOnOverlay(e) {
+  if (e.target === document.getElementById('authOverlay')) closeAuth();
+}
+
+/* ── Tabs ── */
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('formLogin').style.display    = isLogin ? 'flex' : 'none';
+  document.getElementById('formRegister').style.display = isLogin ? 'none' : 'flex';
+  document.getElementById('roleSelector').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  document.getElementById('authTitle').textContent    = isLogin ? 'Bienvenida de vuelta' : 'Crea tu cuenta';
+  document.getElementById('authSubtitle').textContent = isLogin ? 'Accede a tu cuenta Pumaq Live' : 'Es gratis y toma solo un minuto';
+}
+
+/* ── Role selector ── */
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('roleComprador').classList.toggle('selected', role === 'comprador');
+  document.getElementById('roleVendedor').classList.toggle('selected',  role === 'vendedor');
+  document.getElementById('vendorExtra').style.display = role === 'vendedor' ? 'block' : 'none';
+}
+
+/* ── LOGIN ── */
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('⚠️ Completa todos los campos'); return; }
+
+  // Buscar en demo users o en localStorage
+  const stored = JSON.parse(localStorage.getItem('pumaq_users') || '[]');
+  const all    = [...DEMO_USERS, ...stored];
+  const user   = all.find(u => u.email === email && u.pass === pass);
+
+  if (!user) { showToast('❌ Correo o contraseña incorrectos'); return; }
+  loginSuccess(user);
+}
+
+/* ── REGISTER ── */
+function doRegister() {
+  const nombre = document.getElementById('regNombre').value.trim();
+  const email  = document.getElementById('regEmail').value.trim();
+  const pass   = document.getElementById('regPass').value;
+  if (!nombre || !email || !pass) { showToast('⚠️ Completa los campos obligatorios'); return; }
+  if (pass.length < 6) { showToast('⚠️ La contraseña debe tener al menos 6 caracteres'); return; }
+
+  const stored  = JSON.parse(localStorage.getItem('pumaq_users') || '[]');
+  const allEmails = [...DEMO_USERS, ...stored].map(u => u.email);
+  if (allEmails.includes(email)) { showToast('⚠️ Este correo ya está registrado'); return; }
+
+  const newUser = {
+    email, pass, nombre,
+    rol:     selectedRole,
+    tienda:  document.getElementById('regTienda')?.value.trim()  || '',
+    bio:     document.getElementById('regBio')?.value.trim()     || '',
+    esp:     document.getElementById('regEspecialidad')?.value   || '',
+  };
+  stored.push(newUser);
+  localStorage.setItem('pumaq_users', JSON.stringify(stored));
+  adminDB_addUser(newUser);
+  loginSuccess(newUser);
+}
+
+/* ── Session ── */
+function loginSuccess(user) {
+  currentUser = user;
+  localStorage.setItem('pumaq_session', JSON.stringify(user));
+  updateNavUser(user);
+  closeAuth();
+  const emoji  = user.rol === 'vendedor' ? '🧵' : '🛍️';
+  const etiq   = user.rol === 'vendedor' ? 'emprendedora' : 'comprador/a';
+  showToast(`${emoji} ¡Hola, ${user.nombre.split(' ')[0]}! Bienvenida como ${etiq}`);
+}
+
+function updateNavUser(user) {
+  document.getElementById('navAuthArea').style.display = 'none';
+  document.getElementById('navUserArea').style.display = 'block';
+  document.getElementById('userAvatar').textContent    = user.nombre.charAt(0).toUpperCase();
+  document.getElementById('userChipName').textContent  = user.nombre.split(' ')[0];
+  document.getElementById('userChipRole').textContent  = user.rol === 'vendedor' ? '🧵 Emprendedora' : '🛍️ Comprador/a';
+  document.getElementById('ddName').textContent  = user.nombre;
+  document.getElementById('ddEmail').textContent = user.email;
+  const isVendor = user.rol === 'vendedor';
+  document.getElementById('ddPanelBtn').style.display   = isVendor ? 'flex' : 'none';
+  document.getElementById('floatVendorBtn').style.display = isVendor ? 'flex' : 'none';
+  if (isVendor) document.getElementById('floatVendorBtn').style.alignItems = 'center';
+  if (isVendor) document.getElementById('floatVendorBtn').style.justifyContent = 'center';
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('pumaq_session');
+  document.getElementById('navAuthArea').style.display = 'flex';
+  document.getElementById('navUserArea').style.display = 'none';
+  document.getElementById('floatVendorBtn').style.display = 'none';
+  closeUserDropdown();
+  showToast('👋 Sesión cerrada correctamente');
+}
+
+/* ── Dropdown usuario ── */
+function toggleUserDropdown() {
+  document.getElementById('userDropdown').classList.toggle('open');
+}
+function closeUserDropdown() {
+  document.getElementById('userDropdown').classList.remove('open');
+}
+document.addEventListener('click', (e) => {
+  const chip = document.getElementById('userChip');
+  const dd   = document.getElementById('userDropdown');
+  if (chip && dd && !chip.contains(e.target)) dd.classList.remove('open');
+});
+
+/* ── Restaurar sesión ── */
+(function restoreSession() {
+  const saved = localStorage.getItem('pumaq_session');
+  if (saved) {
+    try { currentUser = JSON.parse(saved); updateNavUser(currentUser); } catch(e) {}
+  }
+  loadVendorProducts();
+})();
+
+/* ══════════════════════════════
+   VENDOR PANEL
+══════════════════════════════ */
+function openVendorPanel() {
+  if (!currentUser || currentUser.rol !== 'vendedor') {
+    showToast('⚠️ Solo las emprendedoras pueden acceder a este panel');
+    return;
+  }
+  renderVendorProducts();
+  updateVendorStats();
+  document.getElementById('vendorPanelOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeVendorPanel() {
+  document.getElementById('vendorPanelOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeVendorOnOverlay(e) {
+  if (e.target === document.getElementById('vendorPanelOverlay')) closeVendorPanel();
+}
+
+function switchVtab(tab) {
+  ['resumen','productos','subir'].forEach(t => {
+    document.getElementById('vcontent-' + t).style.display = t === tab ? 'block' : 'none';
+    document.getElementById('vtab-' + t).classList.toggle('active', t === tab);
+  });
+}
+
+function updateVendorStats() {
+  document.getElementById('vStatProductos').textContent = vendorProducts.length;
+  const total = vendorProducts.reduce((s,p) => s + (p.precio * 3), 0);
+  document.getElementById('vStatVentas').textContent = total.toFixed(0);
+}
+
+function renderVendorProducts() {
+  const list = document.getElementById('vendorProductList');
+  if (vendorProducts.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:2.5rem 1rem;">
+      <div style="font-size:3rem;margin-bottom:0.75rem;">🧺</div>
+      <p style="color:var(--texto-suave);font-size:0.9rem;font-weight:700;">Aún no tienes productos publicados</p>
+      <p style="color:var(--texto-suave);font-size:0.82rem;margin-top:4px;">Ve a la pestaña <strong>➕ Subir</strong> para agregar tu primer producto</p>
+      <button onclick="switchVtab('subir')" style="margin-top:1rem;background:var(--tierra);color:white;border:none;padding:10px 20px;border-radius:20px;font-family:'Lato',sans-serif;font-weight:700;cursor:pointer;font-size:0.88rem;">
+        ➕ Subir mi primer producto
+      </button>
+    </div>`;
+    return;
+  }
+  list.innerHTML = vendorProducts.map((p,i) => `
+    <div class="vendor-product-item">
+      <img src="${p.img}" alt="${p.name || p.nombre}"
+        style="width:60px;height:60px;object-fit:cover;border-radius:10px;flex-shrink:0;border:1.5px solid var(--crema-oscuro);"
+        onerror="this.style='width:60px;height:60px;background:var(--crema-oscuro);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;'">
+      <div class="vendor-product-info">
+        <div class="vendor-product-name">${p.name || p.nombre}</div>
+        <div style="font-size:0.75rem;color:var(--texto-suave);margin-bottom:3px;">${p.cat} ${p.material ? '· '+p.material : ''}</div>
+        <div class="vendor-product-price">S/ ${p.price || p.precio}</div>
+        <span class="vendor-product-status">✅ En tienda · Stock: ${p.stock !== undefined ? p.stock : '—'}</span>
+      </div>
+      <div class="vendor-product-actions">
+        <button class="vp-btn danger" onclick="deleteVendorProduct(${i})" title="Eliminar producto">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let currentUploadedImg = null;
+
+function previewImages(input) {
+  const wrap = document.getElementById('imgPreviewWrap');
+  wrap.innerHTML = '';
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { showToast('⚠️ La imagen supera los 5 MB'); return; }
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    currentUploadedImg = e.target.result;
+    wrap.innerHTML = `
+      <div style="position:relative;display:inline-block;">
+        <img src="${e.target.result}" class="img-preview" style="width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px solid var(--tierra);">
+        <button onclick="clearImage()" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;background:var(--rojo-andino);color:white;border:none;border-radius:50%;font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--verde-andes);font-weight:700;margin-top:6px;">✅ Imagen cargada correctamente</p>`;
+    document.getElementById('uploadIcon').textContent = '✅';
+    document.getElementById('uploadText').innerHTML = '<strong style="color:var(--verde-andes);">Imagen lista</strong><br><span style="font-size:0.8rem;">Haz clic para cambiarla</span>';
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearImage() {
+  currentUploadedImg = null;
+  document.getElementById('imgPreviewWrap').innerHTML = '';
+  document.getElementById('imgInput').value = '';
+  document.getElementById('uploadIcon').textContent = '📷';
+  document.getElementById('uploadText').innerHTML = 'Haz clic para subir la foto de tu producto<br><strong>JPG, PNG o WEBP · Máx. 5 MB</strong>';
+}
+
+function publishProduct() {
+  const nombre    = document.getElementById('vpNombre').value.trim();
+  const cat       = document.getElementById('vpCategoria').value;
+  const precio    = parseFloat(document.getElementById('vpPrecio').value);
+  const desc      = document.getElementById('vpDesc').value.trim();
+  const stock     = parseInt(document.getElementById('vpStock').value) || 1;
+  const material  = document.getElementById('vpMaterial').value.trim();
+  const imgSrc    = currentUploadedImg || 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect fill="%23EDE4D0" width="300" height="300"/><text x="50%" y="50%" font-size="48" text-anchor="middle" dominant-baseline="middle">🧣</text></svg>';
+
+  if (!nombre || !cat || !precio || !desc) {
+    showToast('⚠️ Completa los campos obligatorios (*)');
+    return;
+  }
+  if (precio <= 0) { showToast('⚠️ El precio debe ser mayor a 0'); return; }
+
+  const newId = Date.now();
+  const newProduct = {
+    id:       newId,
+    cat:      cat,
+    name:     nombre,
+    desc:     desc,
+    price:    precio,
+    stock:    stock,
+    material: material,
+    img:      imgSrc,
+    badge:    '🆕 Nuevo',
+    vendedora: currentUser ? currentUser.nombre.split(' ')[0] : 'Artesana',
+    ownerId:  currentUser ? currentUser.email : null,
+    // aliases for vendor panel compatibility
+    nombre:   nombre,
+    precio:   precio,
+  };
+
+  // → Agregar al catálogo principal (visible para compradores)
+  products.push(newProduct);
+
+  // → Agregar a lista de la vendedora (para su panel)
+  vendorProducts.push(newProduct);
+
+  // → Persistir en localStorage (vendor) y BD global (admin)
+  saveVendorProducts();
+  adminDB_addProduct(newProduct);
+
+  // → Re-renderizar vitrina principal
+  renderProducts(currentFilter);
+
+  // → Limpiar formulario
+  ['vpNombre','vpPrecio','vpDesc','vpMaterial'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  document.getElementById('vpCategoria').value = '';
+  document.getElementById('vpStock').value = '1';
+  document.getElementById('imgPreviewWrap').innerHTML = '';
+  currentUploadedImg = null;
+
+  updateVendorStats();
+  renderVendorProducts();
+  switchVtab('productos');
+  showToast(`🌟 ¡"${nombre}" ya está en la tienda!`);
+}
+
+function deleteVendorProduct(i) {
+  const prod = vendorProducts[i];
+  const nombre = prod.nombre || prod.name;
+  // Quitar del catálogo principal
+  const idx = products.findIndex(p => p.id === prod.id);
+  if (idx !== -1) products.splice(idx, 1);
+  // Quitar del panel
+  vendorProducts.splice(i, 1);
+  saveVendorProducts();
+  adminDB_removeProduct(prod.id);
+  renderProducts(currentFilter);
+  renderVendorProducts();
+  updateVendorStats();
+  showToast(`🗑️ "${nombre}" eliminado de la tienda`);
+}
+
+function saveVendorProducts() {
+  if (!currentUser) return;
+  // Guardar solo metadatos (sin base64 para no saturar localStorage si hay muchos)
+  const toSave = vendorProducts.map(p => ({...p, img: p.img && p.img.startsWith('data:') ? '__base64__' : p.img }));
+  try { localStorage.setItem('pumaq_vp_' + currentUser.email, JSON.stringify(toSave)); } catch(e) {}
+}
+
+function loadVendorProducts() {
+  if (!currentUser || currentUser.rol !== 'vendedor') return;
+  try {
+    const saved = JSON.parse(localStorage.getItem('pumaq_vp_' + currentUser.email) || '[]');
+    saved.forEach(p => {
+      if (p.img === '__base64__') p.img = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect fill="%23EDE4D0" width="300" height="300"/><text x="50%" y="50%" font-size="48" text-anchor="middle" dominant-baseline="middle">🧣</text></svg>';
+      vendorProducts.push(p);
+      if (!products.find(x => x.id === p.id)) products.push(p);
+    });
+    renderProducts(currentFilter);
+    updateVendorStats();
+  } catch(e) {}
+}
+
+/* ══════════════════════════════
+   BUYER PANEL
+══════════════════════════════ */
+function openBuyerPanel() {
+  document.getElementById('buyerPanelOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeBuyerPanel() {
+  document.getElementById('buyerPanelOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeBuyerOnOverlay(e) {
+  if (e.target === document.getElementById('buyerPanelOverlay')) closeBuyerPanel();
+}
+</script>
+
+<!-- ══════════════════════════════════════════════════
+     PANEL ADMINISTRADOR — acceso exclusivo admin
+════════════════════════════════════════════════════ -->
+<div class="auth-overlay" id="adminPanelOverlay" onclick="closeAdminOnOverlay(event)" style="z-index:5500;">
+  <div class="auth-modal" style="width:min(860px,97vw);max-height:95vh;padding:0;overflow:hidden;display:flex;flex-direction:column;">
+    
+    <!-- Header -->
+    <div style="background:var(--texto);color:white;padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;background:var(--oro);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;">🛡️</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;">Panel Administrador</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);">Pumaq Live · Vista de gestión</div>
+        </div>
+      </div>
+      <button onclick="closeAdminPanel()" style="background:rgba(255,255,255,0.1);border:none;color:white;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;">✕</button>
+    </div>
+
+    <!-- Tabs admin -->
+    <div style="display:flex;background:#1a0f0a;border-bottom:1px solid rgba(255,255,255,0.08);flex-shrink:0;">
+      <button class="admin-tab active" id="atab-usuarios"  onclick="switchAdminTab('usuarios')">👥 Usuarios</button>
+      <button class="admin-tab"        id="atab-productos" onclick="switchAdminTab('productos')">📦 Productos</button>
+      <button class="admin-tab"        id="atab-pedidos"   onclick="switchAdminTab('pedidos')">🛒 Pedidos</button>
+      <button class="admin-tab"        id="atab-stats"     onclick="switchAdminTab('stats')">📊 Estadísticas</button>
+    </div>
+
+    <!-- Contenido scrollable -->
+    <div style="flex:1;overflow-y:auto;background:#f8f4ee;">
+
+      <!-- ── USUARIOS ── -->
+      <div id="acontent-usuarios" class="admin-content">
+        <div class="admin-toolbar">
+          <span class="section-label" style="margin:0;">Usuarios registrados</span>
+          <input id="adminSearchUser" type="search" placeholder="🔍 Buscar usuario..." oninput="adminRenderUsers()" style="padding:7px 12px;border:1.5px solid var(--crema-oscuro);border-radius:20px;font-size:0.82rem;outline:none;font-family:'Lato',sans-serif;">
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminUsersTable">
+            <thead>
+              <tr>
+                <th>#</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Tienda / Esp.</th><th>Registrado</th><th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PRODUCTOS ── -->
+      <div id="acontent-productos" class="admin-content" style="display:none;">
+        <div class="admin-toolbar">
+          <span class="section-label" style="margin:0;">Productos publicados</span>
+          <span id="adminProdCount" style="font-size:0.8rem;color:var(--texto-suave);font-weight:700;"></span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminProdsTable">
+            <thead>
+              <tr>
+                <th>Foto</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Vendedora</th><th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="adminProdsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PEDIDOS ── -->
+      <div id="acontent-pedidos" class="admin-content" style="display:none;">
+        <div class="admin-toolbar">
+          <span class="section-label" style="margin:0;">Historial de pedidos</span>
+          <span id="adminOrderTotal" style="font-size:0.8rem;color:var(--verde-andes);font-weight:700;"></span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Fecha</th><th>Estado</th><th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── ESTADÍSTICAS ── -->
+      <div id="acontent-stats" class="admin-content" style="display:none;">
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.5rem;">
+          <div class="stat-card" style="border-left-color:var(--oro);">
+            <span class="stat-value" id="aStatUsers" style="color:var(--texto);">0</span>
+            <span class="stat-label">Usuarios totales</span>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--verde-andes);">
+            <span class="stat-value" id="aStatVendors" style="color:var(--verde-andes);">0</span>
+            <span class="stat-label">Emprendedoras</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="aStatProds">0</span>
+            <span class="stat-label">Productos publicados</span>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--verde-andes);">
+            <span class="stat-value" id="aStatRevenue" style="color:var(--verde-andes);">S/ 0</span>
+            <span class="stat-label">Ventas totales</span>
+          </div>
+        </div>
+        <span class="section-label">Actividad reciente</span>
+        <div id="adminActivityLog" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.admin-tab {
+  flex:1; padding:11px 6px; border:none; background:none;
+  font-family:'Lato',sans-serif; font-size:0.8rem; font-weight:700;
+  color:rgba(255,255,255,0.45); cursor:pointer; border-bottom:2px solid transparent;
+  transition:all 0.2s; white-space:nowrap;
+}
+.admin-tab.active { color:var(--oro); border-bottom-color:var(--oro); background:rgba(249,168,37,0.06); }
+.admin-content { padding:1.2rem; }
+.admin-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; gap:1rem; flex-wrap:wrap; }
+.admin-table-wrap { overflow-x:auto; border-radius:12px; border:1px solid var(--crema-oscuro); background:white; }
+.admin-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+.admin-table thead tr { background:var(--texto); color:white; }
+.admin-table th { padding:10px 12px; text-align:left; font-weight:700; font-size:0.75rem; letter-spacing:0.5px; white-space:nowrap; }
+.admin-table td { padding:9px 12px; border-bottom:1px solid var(--crema-oscuro); vertical-align:middle; }
+.admin-table tbody tr:last-child td { border-bottom:none; }
+.admin-table tbody tr:hover td { background:#fdf9f2; }
+.admin-role-badge {
+  font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-block; white-space:nowrap;
+}
+.admin-role-badge.vendedor { background:#fef3c7; color:#92400e; }
+.admin-role-badge.comprador { background:#dbeafe; color:#1e40af; }
+.admin-role-badge.admin { background:#fce7f3; color:#9d174d; }
+.admin-btn { padding:4px 10px; border-radius:8px; border:none; font-size:0.75rem; font-weight:700; cursor:pointer; font-family:'Lato',sans-serif; transition:all 0.15s; }
+.admin-btn.danger { background:#fee2e2; color:#991b1b; }
+.admin-btn.danger:hover { background:#991b1b; color:white; }
+.admin-btn.info { background:#dbeafe; color:#1e40af; }
+.admin-btn.success { background:#d1fae5; color:#065f46; }
+.admin-btn.success:hover { background:#065f46; color:white; }
+.order-state-sel { font-size:0.75rem; padding:3px 6px; border-radius:6px; border:1px solid var(--crema-oscuro); font-family:'Lato',sans-serif; cursor:pointer; }
+</style>
+
+<script>
+/* ══════════════════════════════════════
+   BASE DE DATOS LOCAL (localStorage)
+══════════════════════════════════════ */
+const ADMIN_CREDS = { email: 'admin@pumaqlive.pe', pass: 'admin2025', nombre: 'Administrador', rol: 'admin' };
+const DB_KEYS = { users: 'pq_db_users', products: 'pq_db_products', orders: 'pq_db_orders', activity: 'pq_db_activity' };
+
+function dbGet(key)       { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { return []; } }
+function dbSet(key, data) { try { localStorage.setItem(key, JSON.stringify(data)); } catch(e) {} }
+
+/* ─── Usuarios ─── */
+function adminDB_addUser(user) {
+  const users = dbGet(DB_KEYS.users);
+  if (!users.find(u => u.email === user.email)) {
+    users.push({ ...user, pass: '***', registrado: new Date().toLocaleString('es-PE') });
+    dbSet(DB_KEYS.users, users);
+    adminDB_logActivity(`👤 Nuevo usuario: ${user.nombre} (${user.rol})`);
+  }
+}
+function adminDB_removeUser(email) {
+  const users = dbGet(DB_KEYS.users).filter(u => u.email !== email);
+  dbSet(DB_KEYS.users, users);
+  adminDB_logActivity(`🗑️ Usuario eliminado: ${email}`);
+}
+function adminDB_getUsers() {
+  const stored = dbGet(DB_KEYS.users);
+  // Incluir usuarios demo que no estén ya
+  const DEMO = [
+    { email:'maria@pumaq.pe', nombre:'María Condori',  rol:'vendedor',  tienda:'Tejidos Condori', registrado:'Demo' },
+    { email:'ana@pumaq.pe',   nombre:'Ana Quispe',     rol:'vendedor',  tienda:'Arte Quispe',     registrado:'Demo' },
+    { email:'pedro@mail.com', nombre:'Pedro Vargas',   rol:'comprador', tienda:'—',               registrado:'Demo' },
+  ];
+  const all = [...DEMO];
+  stored.forEach(u => { if (!all.find(x => x.email === u.email)) all.push(u); });
+  return all;
+}
+
+/* ─── Productos ─── */
+function adminDB_addProduct(prod) {
+  const prods = dbGet(DB_KEYS.products);
+  prods.push({ ...prod, img: prod.img && prod.img.startsWith('data:') ? '__img__' : prod.img, publicado: new Date().toLocaleString('es-PE') });
+  dbSet(DB_KEYS.products, prods);
+  adminDB_logActivity(`📦 Nuevo producto: "${prod.name}" por ${prod.vendedora}`);
+}
+function adminDB_removeProduct(id) {
+  const prods = dbGet(DB_KEYS.products).filter(p => p.id !== id);
+  dbSet(DB_KEYS.products, prods);
+  adminDB_logActivity(`🗑️ Producto eliminado ID: ${id}`);
+}
+function adminDB_getProducts() {
+  return dbGet(DB_KEYS.products);
+}
+
+/* ─── Pedidos ─── */
+function adminDB_addOrder(order) {
+  const orders = dbGet(DB_KEYS.orders);
+  orders.unshift(order);
+  dbSet(DB_KEYS.orders, orders);
+  adminDB_logActivity(`🛒 Nuevo pedido ${order.id} — S/ ${order.total.toFixed(2)} (${order.usuario})`);
+}
+function adminDB_updateOrderStatus(id, estado) {
+  const orders = dbGet(DB_KEYS.orders);
+  const o = orders.find(x => x.id === id);
+  if (o) { o.estado = estado; dbSet(DB_KEYS.orders, orders); }
+}
+function adminDB_getOrders() {
+  return dbGet(DB_KEYS.orders);
+}
+
+/* ─── Actividad ─── */
+function adminDB_logActivity(msg) {
+  const log = dbGet(DB_KEYS.activity);
+  log.unshift({ msg, time: new Date().toLocaleString('es-PE') });
+  if (log.length > 50) log.pop();
+  dbSet(DB_KEYS.activity, log);
+}
+
+/* ══════════════════════════════════════
+   ADMIN PANEL UI
+══════════════════════════════════════ */
+function openAdminPanel() {
+  document.getElementById('adminPanelOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  switchAdminTab('usuarios');
+}
+function closeAdminPanel() {
+  document.getElementById('adminPanelOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeAdminOnOverlay(e) {
+  if (e.target === document.getElementById('adminPanelOverlay')) closeAdminPanel();
+}
+
+function switchAdminTab(tab) {
+  ['usuarios','productos','pedidos','stats'].forEach(t => {
+    document.getElementById('acontent-' + t).style.display = t === tab ? 'block' : 'none';
+    document.getElementById('atab-' + t).classList.toggle('active', t === tab);
+  });
+  if (tab === 'usuarios')  adminRenderUsers();
+  if (tab === 'productos') adminRenderProducts();
+  if (tab === 'pedidos')   adminRenderOrders();
+  if (tab === 'stats')     adminRenderStats();
+}
+
+/* ─── Render usuarios ─── */
+function adminRenderUsers() {
+  const q     = (document.getElementById('adminSearchUser')?.value || '').toLowerCase();
+  const users = adminDB_getUsers().filter(u => !q || u.nombre.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+  const tbody = document.getElementById('adminUsersTbody');
+  if (!users.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--texto-suave);">Sin usuarios registrados</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = users.map((u, i) => `
+    <tr>
+      <td style="color:var(--texto-suave);font-weight:700;">${i+1}</td>
+      <td style="font-weight:700;">${u.nombre}</td>
+      <td style="color:var(--texto-suave);">${u.email}</td>
+      <td><span class="admin-role-badge ${u.rol}">${u.rol === 'vendedor' ? '🧵 Emprendedora' : u.rol === 'admin' ? '🛡️ Admin' : '🛍️ Comprador'}</span></td>
+      <td style="color:var(--texto-suave);font-size:0.78rem;">${u.tienda || '—'}</td>
+      <td style="color:var(--texto-suave);font-size:0.75rem;">${u.registrado || '—'}</td>
+      <td>${u.registrado === 'Demo' ? '<span style="color:var(--texto-suave);font-size:0.75rem;">Demo</span>' : `<button class="admin-btn danger" onclick="adminDeleteUser('${u.email}')">🗑️ Eliminar</button>`}</td>
+    </tr>
+  `).join('');
+}
+
+function adminDeleteUser(email) {
+  if (!confirm(`¿Eliminar al usuario ${email}?`)) return;
+  adminDB_removeUser(email);
+  // también de pumaq_users
+  const stored = JSON.parse(localStorage.getItem('pumaq_users') || '[]').filter(u => u.email !== email);
+  localStorage.setItem('pumaq_users', JSON.stringify(stored));
+  adminRenderUsers();
+  showToast('🗑️ Usuario eliminado');
+}
+
+/* ─── Render productos ─── */
+function adminRenderProducts() {
+  const prods = adminDB_getProducts();
+  document.getElementById('adminProdCount').textContent = `${prods.length} publicados`;
+  const tbody = document.getElementById('adminProdsTbody');
+  if (!prods.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--texto-suave);">Las emprendedoras aún no han publicado productos</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = prods.map((p, i) => `
+    <tr>
+      <td>
+        ${p.img && p.img !== '__img__'
+          ? `<img src="${p.img}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--crema-oscuro);">`
+          : `<div style="width:44px;height:44px;background:var(--crema-oscuro);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🧣</div>`}
+      </td>
+      <td style="font-weight:700;max-width:160px;">${p.name || p.nombre}</td>
+      <td><span style="background:var(--crema-oscuro);padding:2px 8px;border-radius:8px;font-size:0.75rem;">${p.cat}</span></td>
+      <td style="font-weight:700;color:var(--tierra);">S/ ${p.price || p.precio}</td>
+      <td style="text-align:center;">${p.stock !== undefined ? p.stock : '—'}</td>
+      <td style="color:var(--texto-suave);font-size:0.78rem;">${p.vendedora || '—'}</td>
+      <td>
+        <button class="admin-btn danger" onclick="adminDeleteProduct(${p.id}, ${i})">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function adminDeleteProduct(id, i) {
+  if (!confirm('¿Eliminar este producto de la tienda?')) return;
+  adminDB_removeProduct(id);
+  // también del array en memoria
+  const idx = products.findIndex(p => p.id === id);
+  if (idx !== -1) products.splice(idx, 1);
+  renderProducts(currentFilter);
+  adminRenderProducts();
+  showToast('🗑️ Producto eliminado de la tienda');
+}
+
+/* ─── Render pedidos ─── */
+function adminRenderOrders() {
+  const orders = adminDB_getOrders();
+  const total  = orders.reduce((s, o) => s + (o.total || 0), 0);
+  document.getElementById('adminOrderTotal').textContent = `Total ventas: S/ ${total.toFixed(2)}`;
+  const tbody = document.getElementById('adminOrdersTbody');
+  if (!orders.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--texto-suave);">Sin pedidos registrados todavía</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td style="font-weight:700;font-size:0.78rem;color:var(--texto-suave);">${o.id}</td>
+      <td>
+        <div style="font-weight:700;font-size:0.82rem;">${o.usuario}</div>
+        <div style="font-size:0.72rem;color:var(--texto-suave);">${o.email}</div>
+      </td>
+      <td style="font-size:0.78rem;color:var(--texto-suave);max-width:180px;">
+        ${(o.items || []).map(it => `${it.name} ×${it.qty}`).join(', ') || '—'}
+      </td>
+      <td style="font-weight:700;color:var(--tierra);">S/ ${(o.total || 0).toFixed(2)}</td>
+      <td style="font-size:0.75rem;color:var(--texto-suave);">${o.fecha || '—'}</td>
+      <td>
+        <select class="order-state-sel" onchange="adminUpdateOrder('${o.id}', this.value)">
+          <option ${o.estado==='Pendiente'?'selected':''}>Pendiente</option>
+          <option ${o.estado==='En camino'?'selected':''}>En camino</option>
+          <option ${o.estado==='Entregado'?'selected':''}>Entregado</option>
+          <option ${o.estado==='Cancelado'?'selected':''}>Cancelado</option>
+        </select>
+      </td>
+      <td>
+        <button class="admin-btn danger" onclick="adminDeleteOrder('${o.id}')">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function adminUpdateOrder(id, estado) {
+  adminDB_updateOrderStatus(id, estado);
+  showToast(`✅ Pedido ${id} → ${estado}`);
+}
+function adminDeleteOrder(id) {
+  const orders = dbGet(DB_KEYS.orders).filter(o => o.id !== id);
+  dbSet(DB_KEYS.orders, orders);
+  adminRenderOrders();
+  showToast('🗑️ Pedido eliminado');
+}
+
+/* ─── Render stats ─── */
+function adminRenderStats() {
+  const users   = adminDB_getUsers();
+  const prods   = adminDB_getProducts();
+  const orders  = adminDB_getOrders();
+  const revenue = orders.reduce((s, o) => s + (o.total || 0), 0);
+  document.getElementById('aStatUsers').textContent   = users.length;
+  document.getElementById('aStatVendors').textContent = users.filter(u => u.rol === 'vendedor').length;
+  document.getElementById('aStatProds').textContent   = prods.length;
+  document.getElementById('aStatRevenue').textContent = 'S/ ' + revenue.toFixed(2);
+
+  const log  = dbGet(DB_KEYS.activity);
+  const logEl = document.getElementById('adminActivityLog');
+  if (!log.length) {
+    logEl.innerHTML = '<p style="color:var(--texto-suave);font-size:0.85rem;">Sin actividad registrada aún.</p>';
+    return;
+  }
+  logEl.innerHTML = log.slice(0, 15).map(l => `
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 12px;background:white;border-radius:10px;border:1px solid var(--crema-oscuro);">
+      <span style="font-size:0.82rem;flex:1;">${l.msg}</span>
+      <span style="font-size:0.72rem;color:var(--texto-suave);white-space:nowrap;">${l.time}</span>
+    </div>
+  `).join('');
+}
+
+/* ── Login admin detectado en doLogin ── */
+const _origDoLogin = doLogin;
+// Sobreescribir doLogin para detectar admin
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if (email === ADMIN_CREDS.email && pass === ADMIN_CREDS.pass) {
+    currentUser = ADMIN_CREDS;
+    updateNavUser(ADMIN_CREDS);
+    closeAuth();
+    showToast('🛡️ Bienvenido, Administrador');
+    return;
+  }
+  // Buscar en demo users o en localStorage
+  const stored = JSON.parse(localStorage.getItem('pumaq_users') || '[]');
+  const all    = [...DEMO_USERS, ...stored];
+  const user   = all.find(u => u.email === email && u.pass === pass);
+  if (!user) { showToast('❌ Correo o contraseña incorrectos'); return; }
+  loginSuccess(user);
+}
+
+/* ── updateNavUser extendida para admin ── */
+const _origUpdateNav = updateNavUser;
+function updateNavUser(user) {
+  document.getElementById('navAuthArea').style.display = 'none';
+  document.getElementById('navUserArea').style.display = 'block';
+  document.getElementById('userAvatar').textContent    = user.nombre.charAt(0).toUpperCase();
+  document.getElementById('userChipName').textContent  = user.nombre.split(' ')[0];
+  const isVendor = user.rol === 'vendedor';
+  const isAdmin  = user.rol === 'admin';
+  document.getElementById('userChipRole').textContent  = isAdmin ? '🛡️ Admin' : isVendor ? '🧵 Emprendedora' : '🛍️ Comprador/a';
+  document.getElementById('ddName').textContent  = user.nombre;
+  document.getElementById('ddEmail').textContent = user.email;
+  document.getElementById('ddPanelBtn').style.display   = isVendor ? 'flex' : 'none';
+  document.getElementById('floatVendorBtn').style.display = isVendor ? 'flex' : 'none';
+  if (isVendor) { document.getElementById('floatVendorBtn').style.alignItems = 'center'; document.getElementById('floatVendorBtn').style.justifyContent = 'center'; }
+  // Botón admin en dropdown
+  let adminBtn = document.getElementById('ddAdminBtn');
+  if (isAdmin && !adminBtn) {
+    adminBtn = document.createElement('button');
+    adminBtn.id = 'ddAdminBtn';
+    adminBtn.className = 'user-dropdown-item';
+    adminBtn.style.color = 'var(--oro)';
+    adminBtn.innerHTML = '🛡️ Panel de administración';
+    adminBtn.onclick = () => { openAdminPanel(); closeUserDropdown(); };
+    document.getElementById('ddPanelBtn').insertAdjacentElement('afterend', adminBtn);
+  }
+  if (!isAdmin && adminBtn) adminBtn.remove();
+}
+
+// Registrar usuarios demo en la BD de admin al cargar
+(function seedDemoDB() {
+  [
+    { email:'maria@pumaq.pe', nombre:'María Condori',  rol:'vendedor',  tienda:'Tejidos Condori', registrado:'Demo' },
+    { email:'ana@pumaq.pe',   nombre:'Ana Quispe',     rol:'vendedor',  tienda:'Arte Quispe',     registrado:'Demo' },
+    { email:'pedro@mail.com', nombre:'Pedro Vargas',   rol:'comprador', tienda:'—',               registrado:'Demo' },
+  ].forEach(u => {
+    const users = dbGet(DB_KEYS.users);
+    if (!users.find(x => x.email === u.email)) {
+      users.push(u); dbSet(DB_KEYS.users, users);
+    }
+  });
+})();
+</script>
